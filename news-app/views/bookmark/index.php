@@ -2,8 +2,8 @@
 
 <?php foreach ($bookmarks as $bookmark): ?>
     <div class="card mb-3">
-        <?php if ($bookmark->image_url): ?>
-            <img src="<?= $bookmark->image_url ?>" class="card-img-top">
+        <?php if ($bookmark->image): ?>
+            <img src="<?= $bookmark->image ?>" class="card-img-top">
         <?php endif; ?>
 
         <div class="card-body">

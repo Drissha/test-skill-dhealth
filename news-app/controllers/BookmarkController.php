@@ -3,69 +3,69 @@
 namespace app\controllers;
 
 use Yii;
-use app\models\Bookmark;
 use yii\web\Controller;
-use yii\web\Response;
+use yii\web\ForbiddenHttpException;
+use app\models\Bookmark;
 
 class BookmarkController extends Controller
 {
-    public function actionAdd()
-    {
-        Yii::$app->response->format = Response::FORMAT_JSON;
-
-        $userId = Yii::$app->user->id;
-        $title = trim(Yii::$app->request->post('title'));
-
-        if (!$title) {
-            return ['success' => false, 'message' => 'Judul tidak valid'];
-        }
-
-        if (Bookmark::find()->where([
-            'user_id' => $userId,
-            'title' => $title
-        ])->exists()) {
-            return ['success' => false, 'message' => 'Sudah dibookmark'];
-        }
-
-        $bookmark = new Bookmark([
-            'user_id' => $userId,
-            'title' => $title,
-            'url' => Yii::$app->request->post('url'),
-            'image_url' => Yii::$app->request->post('image'),
-            'source' => Yii::$app->request->post('source'),
-            'author' => Yii::$app->request->post('author'),
-            'description' => Yii::$app->request->post('description'),
-            'published_at' => Yii::$app->request->post('publishedAt'),
-        ]);
-
-        return $bookmark->save()
-            ? ['success' => true]
-            : ['success' => false, 'message' => 'Gagal menyimpan'];
-    }
-
-    public function actionRemove($id)
-    {
-        $bookmark = Bookmark::findOne([
-            'id' => $id,
-            'user_id' => Yii::$app->user->id
-        ]);
-
-        if ($bookmark) {
-            $bookmark->delete();
-        }
-
-        return $this->redirect(['bookmark/index']);
-    }
 
     public function actionIndex()
     {
+        if (Yii::$app->user->isGuest) {
+            throw new ForbiddenHttpException('Silakan login terlebih dahulu');
+        }
+
         $bookmarks = Bookmark::find()
             ->where(['user_id' => Yii::$app->user->id])
-            ->orderBy(['created_at' => SORT_DESC])
+            ->orderBy(['id' => SORT_DESC])
             ->all();
 
         return $this->render('index', [
             'bookmarks' => $bookmarks
         ]);
+    }
+
+    public function actionAdd()
+    {
+        if (Yii::$app->user->isGuest) {
+            throw new ForbiddenHttpException('Silakan login terlebih dahulu');
+        }
+
+        $request = Yii::$app->request;
+
+        $title = $request->post('title');
+        $url   = $request->post('url');
+        $image = $request->post('image');
+
+        if (!$title || !$url) {
+            Yii::$app->session->setFlash('error', 'Data artikel tidak valid');
+            return $this->goBack();
+        }
+
+        $exists = Bookmark::find()
+            ->where([
+                'user_id' => Yii::$app->user->id,
+                'title' => $title
+            ])->exists();
+
+        if ($exists) {
+            Yii::$app->session->setFlash('warning', 'Artikel sudah dibookmark');
+            return $this->goBack();
+        }
+
+        $bookmark = new Bookmark();
+        $bookmark->user_id = Yii::$app->user->id;
+        $bookmark->title = $title;
+        $bookmark->url = $url;
+        $bookmark->image = $image;
+
+        if ($bookmark->save()) {
+            Yii::$app->session->setFlash('success', 'Berhasil menambahkan bookmark');
+        } else {
+            Yii::$app->session->setFlash('error', 'Gagal menyimpan bookmark');
+        }
+
+        return $this->goBack();
     }
 }

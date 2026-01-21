@@ -1,5 +1,7 @@
 <?php
 use yii\helpers\Url;
+use yii\helpers\Html;
+use yii\widgets\ActiveForm;
 
 /** @var yii\web\View $this */
 
@@ -60,18 +62,27 @@ $this->title = 'My Yii Application'; ?>
 
               <p class="summary"><?= $article['description'] ?></p>
 
-              <button
-                class="btn btn-sm btn-outline-warning bookmark-btn"
-                data-title="<?= htmlspecialchars($article['title'], ENT_QUOTES) ?>"
-                data-url="<?= $article['url'] ?>"
-                data-image="<?= $article['urlToImage'] ?>"
-                data-source="<?= htmlspecialchars($article['source']['name'] ?: '', ENT_QUOTES) ?>"
-                data-author="<?= htmlspecialchars($article['author'] ?: '', ENT_QUOTES) ?>"
-                data-description="<?= htmlspecialchars($article['description'] ?: '', ENT_QUOTES) ?>"
-                data-publishedAt="<?= $article['publishedAt'] ? htmlspecialchars($article['publishedAt'], ENT_QUOTES) : '' ?>"
-              >
-                Bookmark
-              </button>
+              
+
+                <?php $form = ActiveForm::begin([
+                    'action' => ['bookmark/add'],
+                    'method' => 'post',
+                    'options' => [
+                        'class' => 'd-inline', // KUNCI: form inline
+                        'style' => 'display:inline',
+                    ],
+                ]); ?>
+
+                <?= Html::hiddenInput('title', $article['title'] ?? '') ?>
+                <?= Html::hiddenInput('url', $article['url'] ?? '') ?>
+                <?= Html::hiddenInput('image', $article['urlToImage'] ?? '') ?>
+
+                <?= Html::submitButton('Bookmark', [
+                    'class' => 'btn btn-sm btn-outline-warning'
+                ]) ?>
+
+                <?php ActiveForm::end(); ?>
+
             </div>
             <hr />
           </div>
@@ -146,25 +157,6 @@ $this->title = 'My Yii Application'; ?>
 </script>
 <?php endif; ?>
 
-<?php
-$this->registerJs("
-$(document).on('click', '.bookmark-btn', function () {
-    const btn = $(this);
 
-    $.post('" . Url::to(['/bookmark/add']) . "', {
-        title: btn.data('title'),
-        url: btn.data('url'),
-        image: btn.data('image'),
-        source: btn.data('source'),
-        author: btn.data('author'),
-        description: btn.data('description'),
-        publishedAt: btn.data('publishedAt'),
-        _csrf: yii.getCsrfToken()
-    }, function (res) {
-        alert(res.success ? 'Berhasil dibookmark' : res.message);
-    });
-});
-");
 
-?>
 

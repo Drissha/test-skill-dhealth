@@ -15,7 +15,7 @@ class Bookmark extends ActiveRecord
         return [
             [['user_id', 'title'], 'required'],
             [['user_id'], 'integer'],
-            [['title', 'url', 'image_url'], 'string'],
+            [['title', 'url', 'image'], 'string'],
             [['published_at', 'created_at'], 'safe'],
             [['source'], 'string', 'max' => 100],
             [['author'], 'string', 'max' => 100],
