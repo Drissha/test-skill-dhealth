@@ -59,6 +59,40 @@ class User extends ActiveRecord implements IdentityInterface
         $this->auth_key = Yii::$app->security->generateRandomString();
     }
 
+    /**
+     * Cek apakah akun sedang dikunci
+     */
+    public function isLocked()
+    {
+        return $this->locked_until !== null && strtotime($this->locked_until) > time();
+    }
+
+    /**
+     * Catat kegagalan login
+     */
+    public function recordFailedLogin()
+    {
+        $this->failed_login_attempts++;
+
+        if ($this->failed_login_attempts >= 5) {
+            $this->locked_until = date('Y-m-d H:i:s', strtotime('+5 minutes'));
+            $this->failed_login_attempts = 0; // reset setelah lock
+        }
+
+        return $this->save(true);
+    }
+
+    /**
+     * Reset jika login berhasil
+     */
+    public function resetLoginAttempts()
+    {
+        $this->failed_login_attempts = 0;
+        $this->locked_until = null;
+        $this->save(false);
+    }
+
+
     /* =========================
      * IDENTITY INTERFACE
      * ========================= */
@@ -95,6 +129,8 @@ class User extends ActiveRecord implements IdentityInterface
             [['email'], 'string', 'max' => 100],
             [['password_hash'], 'string', 'max' => 255],
             [['auth_key'], 'string', 'max' => 32],
+            [['failed_login_attempts'], 'integer'],
+            [['locked_until'], 'safe'],
         ];
     }
 
@@ -112,6 +148,8 @@ class User extends ActiveRecord implements IdentityInterface
             'status' => 'Status',
             'created_at' => 'Created At',
             'update_at' => 'Update At',
+            'failed_login_attempts' => 'Failed Login Attempts',
+            'locked_until' => 'Locked Until',
         ];
     }
 

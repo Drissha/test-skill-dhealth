@@ -129,13 +129,14 @@ class SiteController extends Controller
         $model = new LoginForm();
 
         if ($model->load(Yii::$app->request->post()) && $model->login()) {
-            return $this->redirect(['success']);
+            return $this->redirect(['site/success']);
         }
 
         return $this->render('login', [
             'model' => $model,
         ]);
     }
+
 
     /**
      * Register action.

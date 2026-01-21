@@ -59,11 +59,40 @@ class LoginForm extends Model
      */
     public function login()
     {
-        if ($this->validate()) {
-            return Yii::$app->user->login($this->getUser(), $this->rememberMe ? 3600 * 24 * 30 : 0);
+        if (!$this->validate()) {
+            return false;
         }
-        return false;
+
+        $user = User::findByEmail($this->email);
+
+        if (!$user) {
+            $this->addError('email', 'Email tidak ditemukan.');
+            return false;
+        }
+
+        // CEK LOCK
+        if ($user->isLocked()) {
+            $this->addError(
+                'email',
+                'Akun dikunci sementara. Silakan coba lagi setelah ' .
+                date('H:i:s', strtotime($user->locked_until))
+            );
+            return false;
+        }
+
+        // PASSWORD SALAH
+        if (!$user->validatePassword($this->password)) {
+            $user->recordFailedLogin();
+            $this->addError('password', 'Password salah.');
+            return false;
+        }
+
+        // LOGIN BERHASIL
+        $user->resetLoginAttempts();
+
+        return Yii::$app->user->login($user, $this->rememberMe ? 3600 * 24 * 30 : 0);
     }
+
 
     /**
      * Finds user by [[username]]
