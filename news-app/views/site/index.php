@@ -3,17 +3,53 @@ use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\widgets\ActiveForm;
 
+// Data from controller
+$hero = $articles[0] ?? null;
+
+$heroImage = $hero['urlToImage'] ?? 'https://via.placeholder.com/1200x500';
+$heroTitle = $hero['title'] ?? 'Headline News';
+$heroDesc  = $hero['description'] ?? 'No description available.';
+
+
+
 /** @var yii\web\View $this */
 
 $this->title = 'My Yii Application'; ?>
 <div class="site-index">
-  <div class="jumbotron text-center bg-transparent mt-5 mb-5">
-    <h1 class="display-4">Welcome!</h1>
+  <?php if ($hero): ?>
+  <div class="jumbotron mt-5 mb-5 p-0 overflow-hidden rounded shadow">
+      <div class="row g-0 align-items-center">
+          
+          <!-- IMAGE -->
+          <div class="col-md-6">
+              <img
+                  src="<?= htmlspecialchars($heroImage) ?>"
+                  class="img-fluid w-100"
+                  style="height: 350px; object-fit: cover;"
+                  alt="headline news"
+              >
+          </div>
 
-    <p class="lead">NewStation world biggest up to date News Website!</p>
+          <!-- CONTENT -->
+          <div class="col-md-6 p-4">
+              <h2 class="fw-bold mb-3">
+                  <?= htmlspecialchars($heroTitle) ?>
+              </h2>
+
+              <p class="text-muted mb-3">
+                  <?= htmlspecialchars($heroDesc) ?>
+              </p>
+
+              <a href="<?= $hero['url'] ?>"
+                target="_blank"
+                class="btn btn-primary">
+                  Baca Selengkapnya
+              </a>
+          </div>
+      </div>
   </div>
+  <?php endif; ?>
 
-  <a href=""></a>
 
   <?php if ($errorMessage && !$isException): ?>
   <div class="alert alert-warning"><?= $errorMessage ?></div>
@@ -27,11 +63,11 @@ $this->title = 'My Yii Application'; ?>
     <div class="country">
       <div class="row mb-4">
         <div class="col text-start">
-          <a href="#" class="btn btn-outline-primary active me-2">USA</a>
-          <a href="#" class="btn btn-outline-primary me-2">UK</a>
-          <a href="#" class="btn btn-outline-primary me-2">Canada</a>
-          <a href="#" class="btn btn-outline-primary me-2">Australia</a>
-          <a href="#" class="btn btn-outline-primary">India</a>
+          <a href="#" class="text-dark mb-0 active me-2">USA</a>
+          <a href="#" class="text-dark mb-0 me-2">UK</a>
+          <a href="#" class="text-dark mb-0 me-2">Canada</a>
+          <a href="#" class="text-dark mb-0 me-2">Australia</a>
+          <a href="#" class="text-dark mb-0 ">India</a>
         </div>
       </div>
     </div>
