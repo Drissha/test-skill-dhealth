@@ -10,6 +10,7 @@ use yii\filters\VerbFilter;
 use app\models\LoginForm;
 use app\models\RegisterForm;
 use app\models\ContactForm;
+use app\models\NewsReaction;
 
 class SiteController extends Controller
 {
@@ -106,11 +107,24 @@ class SiteController extends Controller
             $errorMessage = 'Terjadi kesalahan dalam pengambilan data.';
         }
 
+        $reactionCounts = NewsReaction::find()
+        ->select([
+            'title',
+            'SUM(CASE WHEN reaction = 1 THEN 1 ELSE 0 END) AS likes',
+            'SUM(CASE WHEN reaction = -1 THEN 1 ELSE 0 END) AS dislikes',
+        ])
+        ->groupBy('title')
+        ->indexBy('title')
+        ->asArray()
+        ->all();
+
         return $this->render('index', [
             'articles' => $articles,
             'category' => $category,
             'errorMessage' => $errorMessage,
             'isException' => $isException,
+            'articles' => $articles,
+            'reactionCounts' => $reactionCounts,
         ]);
     }
 
@@ -207,5 +221,7 @@ class SiteController extends Controller
     {
         return $this->render('about');
     }
+
+    
     
 }

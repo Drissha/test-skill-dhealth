@@ -62,7 +62,38 @@ $this->title = 'My Yii Application'; ?>
 
               <p class="summary"><?= $article['description'] ?></p>
 
-              
+              <div class="d-flex gap-2">
+
+                <?php $form = ActiveForm::begin([
+                    'action' => ['reaction/vote'],
+                    'method' => 'post',
+                    'options' => ['class' => 'd-inline'],
+                ]); ?>
+                    <?= Html::hiddenInput('title', $article['title']) ?>
+                    <?= Html::hiddenInput('reaction', 1) ?>
+                    <?= Html::submitButton('👍 Like', [
+                        'class' => 'btn btn-sm btn-outline-success'
+                    ]) ?>
+                <?php ActiveForm::end(); ?>
+
+
+                <?php $form = ActiveForm::begin([
+                    'action' => ['reaction/vote'],
+                    'method' => 'post',
+                    'options' => ['class' => 'd-inline'],
+                ]); ?>
+                    <?= Html::hiddenInput('title', $article['title']) ?>
+                    <?= Html::hiddenInput('reaction', -1) ?>
+                    <?= Html::submitButton('👎 Dislike', [
+                        'class' => 'btn btn-sm btn-outline-danger'
+                    ]) ?>
+                <?php ActiveForm::end(); ?>
+
+                <?php
+                $counts = $reactionCounts[$article['title']] ?? ['likes' => 0, 'dislikes' => 0];
+                ?>
+                <span class="text-success">👍 <?= $counts['likes'] ?></span>
+                <span class="text-danger ms-2">👎 <?= $counts['dislikes'] ?></span>
 
                 <?php $form = ActiveForm::begin([
                     'action' => ['bookmark/add'],
@@ -72,16 +103,18 @@ $this->title = 'My Yii Application'; ?>
                         'style' => 'display:inline',
                     ],
                 ]); ?>
-
+  
                 <?= Html::hiddenInput('title', $article['title'] ?? '') ?>
                 <?= Html::hiddenInput('url', $article['url'] ?? '') ?>
                 <?= Html::hiddenInput('image', $article['urlToImage'] ?? '') ?>
-
+  
                 <?= Html::submitButton('Bookmark', [
                     'class' => 'btn btn-sm btn-outline-warning'
                 ]) ?>
-
+  
                 <?php ActiveForm::end(); ?>
+              </div>
+
 
             </div>
             <hr />

@@ -41,7 +41,7 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
         'items' => [
             ['label' => 'Home', 'url' => ['/site/index']],
             ['label' => 'Bookmark', 'url' => ['bookmark/index']],
-            ['label' => 'Contact', 'url' => ['/site/contact']],
+            ['label' => 'Like News', 'url' => ['/reaction/liked']],
             Yii::$app->user->isGuest
                 ? ['label' => 'Login', 'url' => ['/site/login']]
                 : '<li class="nav-item">'
