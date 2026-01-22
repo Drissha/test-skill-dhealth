@@ -23,6 +23,11 @@ class ReactionController extends Controller
 
         $title = Yii::$app->request->post('title');
         $reactionValue = (int) Yii::$app->request->post('reaction');
+        $image = Yii::$app->request->post('image');
+        $author = Yii::$app->request->post('author');
+        // $url = Yii::$app->request->post('url');
+        $publishedAt = Yii::$app->request->post('published_at');
+        $source = Yii::$app->request->post('source');
 
         if (!$title || !in_array($reactionValue, [1, -1], true)) {
             Yii::$app->session->setFlash('error', 'Data reaksi tidak valid');
@@ -40,6 +45,11 @@ class ReactionController extends Controller
             $reaction = new NewsReaction();
             $reaction->user_id = Yii::$app->user->id;
             $reaction->title   = $title;
+            $image && $reaction->image = $image;
+            $author && $reaction->author = $author;
+            // $url && $reaction->url = $url;
+            $publishedAt && $reaction->published_at = $publishedAt;
+            $source && $reaction->source = $source;
         }
 
         // UPDATE / SET REACTION

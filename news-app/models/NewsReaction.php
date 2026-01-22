@@ -16,8 +16,11 @@ class NewsReaction extends ActiveRecord
         return [
             [['user_id', 'title', 'reaction'], 'required'],
             [['user_id', 'reaction'], 'integer'],
-            [['title'], 'string'],
+            [['title', 'url', 'image'], 'string'],
             ['reaction', 'in', 'range' => [1, -1]],
+            [['published_at', 'created_at'], 'safe'],
+            [['source'], 'string', 'max' => 100],
+            [['author'], 'string', 'max' => 100],
         ];
     }
 }

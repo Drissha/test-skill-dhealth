@@ -37,6 +37,9 @@ class BookmarkController extends Controller
         $title = $request->post('title');
         $url   = $request->post('url');
         $image = $request->post('image');
+        $author = $request->post('author');
+        $publish_at = $request->post('publish_at');
+        $source = $request->post('source');
 
         if (!$title || !$url) {
             Yii::$app->session->setFlash('error', 'Data artikel tidak valid');
@@ -59,6 +62,9 @@ class BookmarkController extends Controller
         $bookmark->title = $title;
         $bookmark->url = $url;
         $bookmark->image = $image;
+        $bookmark->author = $author;
+        $bookmark->publish_at = $publish_at;
+        $bookmark->source = $source;
 
         if ($bookmark->save()) {
             Yii::$app->session->setFlash('success', 'Berhasil menambahkan bookmark');

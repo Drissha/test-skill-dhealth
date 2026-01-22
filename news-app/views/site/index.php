@@ -70,6 +70,11 @@ $this->title = 'My Yii Application'; ?>
                     'options' => ['class' => 'd-inline'],
                 ]); ?>
                     <?= Html::hiddenInput('title', $article['title']) ?>
+                    <?= Html::hiddenInput('image', $article['urlToImage']) ?>
+                    <?= Html::hiddenInput('author', $article['author']) ?>
+                    <?= Html::hiddenInput('url', $article['url']) ?>
+                    <?= Html::hiddenInput('published_at', $article['publishedAt']) ?>
+                    <?= Html::hiddenInput('source', $article['source']['name']) ?>
                     <?= Html::hiddenInput('reaction', 1) ?>
                     <?= Html::submitButton('👍 Like', [
                         'class' => 'btn btn-sm btn-outline-success'
@@ -83,6 +88,11 @@ $this->title = 'My Yii Application'; ?>
                     'options' => ['class' => 'd-inline'],
                 ]); ?>
                     <?= Html::hiddenInput('title', $article['title']) ?>
+                    <?= Html::hiddenInput('image', $article['urlToImage']) ?>
+                    <?= Html::hiddenInput('author', $article['author']) ?>
+                    <?= Html::hiddenInput('url', $article['url']) ?>
+                    <?= Html::hiddenInput('published_at', $article['publishedAt']) ?>
+                    <?= Html::hiddenInput('source', $article['source']['name']) ?>
                     <?= Html::hiddenInput('reaction', -1) ?>
                     <?= Html::submitButton('👎 Dislike', [
                         'class' => 'btn btn-sm btn-outline-danger'
@@ -107,6 +117,9 @@ $this->title = 'My Yii Application'; ?>
                 <?= Html::hiddenInput('title', $article['title'] ?? '') ?>
                 <?= Html::hiddenInput('url', $article['url'] ?? '') ?>
                 <?= Html::hiddenInput('image', $article['urlToImage'] ?? '') ?>
+                <?= Html::hiddenInput('author', $article['author']) ?>
+                <?= Html::hiddenInput('published_at', $article['publishedAt']) ?>
+                <?= Html::hiddenInput('source', $article['source']['name']) ?>
   
                 <?= Html::submitButton('Bookmark', [
                     'class' => 'btn btn-sm btn-outline-warning'
