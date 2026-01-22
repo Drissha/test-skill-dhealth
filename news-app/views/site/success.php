@@ -6,7 +6,7 @@ $this->title = 'Berhasil';
 ?>
 
 <div class="container mt-5">
-    <div class="row justify-content-center">
+    <div class="row justify-content-center align-items-center" style="min-height: 60vh;">
         <div class="col-md-6">
 
             <div class="card text-center">
